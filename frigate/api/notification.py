@@ -6,7 +6,7 @@ from typing import Any
 
 from cryptography.hazmat.primitives import serialization
 from fastapi import APIRouter, Depends, Request
-from fastapi.responses import JSONResponse
+from fastapi.responses import JSONResponse, Response
 from peewee import DoesNotExist
 from py_vapid import Vapid01, utils
 
@@ -57,8 +57,9 @@ def get_vapid_pub_key(request: Request):
 )
 def register_notifications(request: Request, body: dict = None):
     if request.app.frigate_config.auth.enabled:
-        # FIXME: For FastAPI the remote-user is not being populated
-        username = request.headers.get("remote-user") or "admin"
+        username = request.headers.get("remote-user")
+        if not username or username == "anonymous":
+            return Response(status_code=401)
     else:
         username = "admin"
 

@@ -3,7 +3,7 @@ import { BrowserRouter, Routes, Route } from "react-router-dom";
 import Wrapper from "@/components/Wrapper";
 import Sidebar from "@/components/navigation/Sidebar";
 
-import { isDesktop, isMobile } from "react-device-detect";
+import { isDesktop, isMobile, isIOS } from "react-device-detect";
 import Statusbar from "./components/Statusbar";
 import Bottombar from "./components/navigation/Bottombar";
 import { Suspense, lazy } from "react";
@@ -80,6 +80,7 @@ function DefaultAppView() {
           isMobile
             ? `bottom-${isPWA ? 16 : 12} left-0 md:bottom-16 landscape:bottom-14 landscape:md:bottom-16`
             : "bottom-8 left-[52px]",
+          isMobile && !isPWA && isIOS && "pb-safe",
         )}
       >
         <Suspense

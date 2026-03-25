@@ -29,6 +29,7 @@ function Bottombar() {
           ? "portrait:items-start portrait:pt-1 landscape:items-center"
           : "items-center",
         isMobile && !isPWA && "h-12 md:h-16",
+        isMobile && !isPWA && isIOS && "pb-safe",
       )}
     >
       {navItems.map((item) => (
